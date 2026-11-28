@@ -161,7 +161,7 @@ gives instances that look identical.
   variant, fill marks the active state. Icon stroke tracks text weight (roughly 1.5 px beside
   weight 400 up to 2.5 px beside 700).
 - **Cross-fade a contextual icon swap** (play to pause, copy to copied) on an infrequent state
-  change: scale 0.25 to 1, opacity 0 to 1, blur 4 px to 0, about 300 ms, no bounce. A tab icon or
+  change: scale up from small, opacity 0 to 1 and blur to none, with the small-blur and small-element duration tokens, no bounce. A tab icon or
   a row action revealed on hover is high-frequency and does not animate (`motion.md`).
 
 | Pattern | Fix |

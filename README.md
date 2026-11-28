@@ -1,6 +1,6 @@
 # Marketing Agent: a Claude marketing team
 
-A marketing team for Claude in one install: the `team` command, which turns the main thread into a director, six thread profiles it can start, and the 52 skills they run on. Built for agency-style work across Google Ads, paid social, SEO and GEO research, content, email, outbound and sales, graphic design, web development and localisation, on a budget-conscious stack (OpenSEO instead of Ahrefs or Semrush, the ad platforms' own connectors instead of a paid data aggregator).
+A marketing team for Claude in one install: the `team` command, which turns the main thread into a director, six thread profiles it can start, and the 53 skills they run on. Built for agency-style work across Google Ads, paid social, SEO and GEO research, content, email, outbound and sales, graphic design, web development and localisation, on a budget-conscious stack (OpenSEO instead of Ahrefs or Semrush, the ad platforms' own connectors instead of a paid data aggregator).
 
 Run `/marketing-agent:team` for jobs with several steps or deliverables, anything going live or to a client, or heavy data work: the main thread becomes the director, does the work with the skills, starts threads only where they pay off, reviews and asks before publishing. For a single task, just ask: the right skill triggers on its own.
 
@@ -10,7 +10,7 @@ Run `/marketing-agent:team` for jobs with several steps or deliverables, anythin
 plugin/                    the installable plugin
   .claude-plugin/          plugin manifest
   agents/                  six thread profiles: data-puller, researcher, drafter, graphic-designer, web-developer, cold-reviewer
-  skills/                  the 52 skills, plus the `team` command
+  skills/                  the 53 skills, plus the `team` command
   hooks/                   save check on deliverables and the publish gate
   CONNECTORS.md            which connector each discipline uses, and the data-source rule
 templates/brand-kit/       blank modular brand kit: router + context, voice, design
@@ -157,6 +157,7 @@ The Google Ads connector reference (`google-ads-tool-map`) is a shared reference
 | Skill | What it does |
 |---|---|
 | `frontend-design` | Builds, redesigns or reviews front-end UI in a brand's visual identity: design read and settings, anti-generic rules, redesign protocol, interface checklist |
+| `gsap-animation` | JavaScript-driven web motion with GSAP (timelines, ScrollTrigger, SplitText text reveals, reduced motion, cleanup); values come from the brand's Motion tokens |
 | `astro-site` | Astro sites: structure, content collections, islands, images, i18n, SEO and schema, build checks |
 
 WordPress page building and plugin work come from the separate `wordpress-development` plugin (`wordpress-page-build`, `wordpress-plugin-development`), which the director and the `web-developer` profile call with the plugin prefix.
@@ -171,7 +172,7 @@ WordPress page building and plugin work come from the separate `wordpress-develo
 
 ## Attribution
 
-`brand-review`, `content-creation`, `newsletter-writer`, `press-release-writer` and `social-content-writer` started from Anthropic's marketing plugin and were substantially reworked. `lead-magnets` is adapted from a generic lead-magnet skill (see its `metadata.history`). `european-market-intelligence` is a Europeanised merge of two ID8Labs skills. `content-translate` is adapted from a third-party translate module. `logo-design` is adapted from kaankiziltug's `logo-design-skill` (MIT; its trademarked reference logo library is not included). `launch-video` adapts parts of latent-spaces' `brag` (MIT) and is inspired by feitangyuan's `onetake`, which is not bundled because it is licensed PolyForm Noncommercial. `ad-creative-matrix` writes up the 50-5-3 ad method in its own words. `frontend-design` synthesises Anthropic's `frontend-design`, vercel-labs' `web-interface-guidelines` (MIT) and Leonxlnx's `taste-skill` and `redesign-skill` (MIT), with rules from jakubkrehel's skills (MIT) and parts of Damir Sokolovsky's `unslop` (CC BY 4.0, credited in its `LICENSE-unslop.txt`). See each skill's `metadata.history` where present.
+`brand-review`, `content-creation`, `newsletter-writer`, `press-release-writer` and `social-content-writer` started from Anthropic's marketing plugin and were substantially reworked. `lead-magnets` is adapted from a generic lead-magnet skill (see its `metadata.history`). `european-market-intelligence` is a Europeanised merge of two ID8Labs skills. `content-translate` is adapted from a third-party translate module. `logo-design` is adapted from kaankiziltug's `logo-design-skill` (MIT; its trademarked reference logo library is not included). `launch-video` adapts parts of latent-spaces' `brag` (MIT) and is inspired by feitangyuan's `onetake`, which is not bundled because it is licensed PolyForm Noncommercial. `ad-creative-matrix` writes up the 50-5-3 ad method in its own words. `gsap-animation` keeps the eight official GSAP skills from `greensock/gsap-skills` (MIT) as pinned references. `frontend-design`'s motion method is adapted from Emil Kowalski's skills (MIT), without their numbers. `frontend-design` synthesises Anthropic's `frontend-design`, vercel-labs' `web-interface-guidelines` (MIT) and Leonxlnx's `taste-skill` and `redesign-skill` (MIT), with rules from jakubkrehel's skills (MIT) and parts of Damir Sokolovsky's `unslop` (CC BY 4.0, credited in its `LICENSE-unslop.txt`). See each skill's `metadata.history` where present.
 
 ## Licence
 

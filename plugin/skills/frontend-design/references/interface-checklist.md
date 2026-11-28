@@ -158,6 +158,15 @@ To refresh, fetch it, diff it against this file, and add the changes deliberatel
 - During drag: disable text selection and set `inert` on the dragged element.
 - Drag / swipe / pinch gestures have tap/click and keyboard alternatives.
 - `autoFocus` sparingly: desktop, single primary input, never on mobile.
+- Never disable pinch zoom (`user-scalable=no`, `maximum-scale`). Fix the cause of a zoom problem instead.
+- Size full-screen heroes with `svh` and app shells with `dvh`, never `vh`: the mobile browser bar
+  changes the viewport.
+- `touch-action` with an axis value (`pan-y`, `pan-x`) on carousels and swipe surfaces, so the page still
+  scrolls the other way.
+- `user-select: none` on controls only, never on body text.
+- A pressed state (`:active`) on every tappable control, since hover does not exist on touch.
+- `theme-color` per colour scheme when the brand has more than one.
+- Test touch behaviour on a real device; an emulator does not reproduce tap latency or the browser bar.
 
 ## Hover & interactive states
 

@@ -4,6 +4,16 @@ All notable changes to this skill library are documented here. Individual skills
 
 ## [Unreleased]
 
+## [5.7.0] (28/11/2026)
+
+GSAP for web motion, and motion rules without design values.
+
+- **`gsap-animation` 1.0.0 (new skill, 53 skills):** implements JavaScript-driven motion with GSAP on WordPress, Astro and plain JavaScript. The eight official skills from `greensock/gsap-skills` (MIT, commit `aed9cfd3`, 21/04/2026) sit in `references/` unchanged apart from dropped front matter, em dashes replaced and one local note on reduced motion; the licence is kept in `LICENSE-gsap-skills.txt`. The skill's own rules: values only from the brand's Motion tokens, content visible at rest, reduced motion that is gentler rather than zero, hover only where hover exists, text reveals before scroll-filled text, one entrance per container, ScrollTrigger and lifecycle hygiene, self-hosted GSAP, CSS for simple hover and state changes. No sync script; the skill says how to update the pinned copy.
+- **`frontend-design` 2.7.0:** `references/motion.md` rewritten without design values. Durations, easing curves, distances, press scale and stagger step are tokens by role, read from a new **Motion** section in the brand kit's `design.md` or the project's design system, and a missing token is reported as a gap. New in it, adapted from Emil Kowalski's `find-animation-opportunities`, `choreograph`, `review-animations` and `animation-performance` (MIT, numbers left out): a frequency, purpose, budget and function gate with a capped opportunity list and rejected candidates, choreography (cast, relationships, hard rules, a timeline written before coding), a performance section, and a Before, After, Why table for motion reviews. New `references/design-corrections.md` (adapted from `learn-taste`, MIT): at the end of a design session the person's corrections become rules with reasons for the brand kit's `design.md`, proposed first and written only after a yes, with a verification design rule offered where a violation can be matched. `interface-checklist.md` gained touch and mobile items from `mobile-native` (`svh` and `dvh`, axis `touch-action`, no disabled zoom, `theme-color`, real-device testing). The icon cross-fade line in `layout-and-accessibility.md` lost its numbers.
+- **Brand kit template:** `design.md` gained a Motion section (easing, durations by role, rise distance, stagger step, press scale, reduced-motion behaviour, motion library, motion rules agreed in review).
+- **Wiring:** `web-developer` lists and routes to `gsap-animation`; `cold-reviewer` flags literal motion values where the brief names a token, content hidden at rest and movement without a reduced-motion branch; `astro-site` 1.1.1 and `director-playbook` 3.6.1 route JavaScript-driven motion to it.
+- **Not adopted from Emil Kowalski's skills:** the app-specific ones (`animate-expo`, `gestures`, `pick-ui-library`, `ask-sonner`, `prototype`, `apple-design`, `ask-emil`), `break-ui` (stress-testing stays with the person's own tool) and the fixed numbers throughout.
+
 ## [5.6.0] (27/11/2026)
 
 Measured web checks and a component method, with design values kept out of the skill.

@@ -3,8 +3,9 @@ name: director-playbook
 description: "The marketing director's full instructions: do the work in the main thread, start threads only under four rules, the model table, the job folder, discipline notes, acceptance criteria in every brief, review tiers with a cold reviewer, and the ask-before-proceed and ask-before-publish gates. Loaded by /team. Not for direct requests."
 user-invocable: false
 metadata:
-  version: 3.6.0
+  version: 3.6.1
   history: >
+    v3.6.1 (marketing-agent 5.7.0): the web route names gsap-animation for JavaScript-driven motion; motion values come from the brand's Motion tokens.
     v3.6.0 (marketing-agent 5.6.0): a web build's acceptance criteria include a verification run on the design system's own values (frontend-design references/verification.md); the cold reviewer receives its report and screenshots; the director states no viewport, colour or budget of its own.
     v3.5.1 (marketing-agent 5.5.0): the visuals and video route names the companion skills stageshow and ffmpeg-skill, used only when installed; discipline notes gained a Design and video section.
     v3.5.0 (marketing-agent 5.4.0): the learning loop (brand/learnings.md read into every brief, results logged after a yes), voice examples (brand/voice-examples.md, used by drafting and by the cold reviewer, logged from approvals and rejections), upload-ready files for Google Ads Editor and LinkedIn, connectors named per job, a quarterly review calibration, and single pieces sent to their command.
@@ -72,7 +73,7 @@ Run these yourself unless a spawn rule applies. All are `marketing-agent:` skill
 | Newsletter, email sequence | `newsletter-writer`, `email-sequence-hubspot-brevo`, `brand-review` | `drafter` (rule 1) when social runs too | Email |
 | Email template design | `email-design` | `graphic-designer` (rule 4) | Email |
 | Visuals, logos, video | `creative-brief`, then `canva-workflow`, `affinity-workflow`, `figma-weavy-workflow`, `logo-design`, `launch-video`; companion skills `stageshow` and `ffmpeg-skill` when installed (Design and video) | `graphic-designer` (rule 4) | In the `graphic-designer` profile |
-| Web page build or redesign | `frontend-design`, `wordpress-development:wordpress-page-build` or `astro-site` | `web-developer` (rule 4) for a full build; a single section fix stays here | Web and long-form content |
+| Web page build or redesign | `frontend-design`, `gsap-animation` (JavaScript-driven motion), `wordpress-development:wordpress-page-build` or `astro-site` | `web-developer` (rule 4) for a full build; a single section fix stays here | Web and long-form content |
 | Google Ads setup and planning | `google-ads-build` (structure, keywords, bidding, budget) | None | Paid media |
 | Google Ads diagnosis | `google-ads-analyse` (account audit, search terms, Quality Score, PMax, geo, device, schedule, auction insights, tracking, disapprovals, ad-to-page match) | `data-puller` in the background (rule 2) for anything reading a full account | Paid media |
 | Google Ads ad copy | `google-ads-ads` (write RSAs, read asset performance) | None | Paid media |
