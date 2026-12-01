@@ -152,6 +152,14 @@ class PublishGate(unittest.TestCase):
         self.assertFalse(self.asks(tool, {"ability_name": "rank-math/get-post-seo-meta"}))
         self.assertFalse(self.asks(tool, {"ability_name": "elementor/create-preview-link"}))
 
+    def test_delta_abilities(self):
+        tool = "mcp__remote-devices__Delta_-_site__delta_execute_ability"
+        self.assertTrue(self.asks(tool, {"ability": "delta/delete-component", "input": {}}))
+        self.assertTrue(self.asks(tool, {"ability": "delta/publish-page", "input": {}}))
+        self.assertFalse(self.asks(tool, {"ability": "delta/patch-component", "input": {}}))
+        self.assertFalse(self.asks(tool, {"ability": "delta/search-content", "input": {}}))
+        self.assertFalse(self.asks("mcp__Delta__delta_get_ability_info", {"ability": "delta/get-page"}))
+
     def test_playwright_write_capable_calls_ask(self):
         for name in ("mcp__playwright__browser_run_code_unsafe", "mcp__plugin_playwright_playwright__browser_fill_form",
                      "mcp__remote-devices__plugin_22bf_playwright__browser_type",

@@ -1,6 +1,6 @@
 # Marketing Agent: a Claude marketing team
 
-A marketing team for Claude in one install: the `team` command, which turns the main thread into a director, six thread profiles it can start, and the 52 skills they run on. Built for agency-style work across Google Ads, paid social, SEO and GEO research, content, email, outbound and sales, graphic design, web development and localisation, on a budget-conscious stack (OpenSEO instead of Ahrefs or Semrush, the ad platforms' own connectors instead of a paid data aggregator).
+A marketing team for Claude in one install: the `team` command, which turns the main thread into a director, six thread profiles it can start, and the 53 skills they run on. Built for agency-style work across Google Ads, paid social, SEO and GEO research, content, email, outbound and sales, graphic design, web development and localisation, on a budget-conscious stack (OpenSEO instead of Ahrefs or Semrush, the ad platforms' own connectors instead of a paid data aggregator).
 
 Run `/marketing-agent:team` for jobs with several steps or deliverables, anything going live or to a client, or heavy data work: the main thread becomes the director, does the work with the skills, starts threads only where they pay off, reviews and asks before publishing. For a single task, just ask: the right skill triggers on its own.
 
@@ -10,7 +10,7 @@ Run `/marketing-agent:team` for jobs with several steps or deliverables, anythin
 plugin/                    the installable plugin
   .claude-plugin/          plugin manifest
   agents/                  six thread profiles: data-puller, researcher, drafter, graphic-designer, web-developer, cold-reviewer
-  skills/                  the 52 skills, plus the `team` command
+  skills/                  the 53 skills, plus the `team` command
   hooks/                   save check on deliverables and the publish gate
   CONNECTORS.md            which connector each discipline uses, and the data-source rule
 templates/brand-kit/       blank modular brand kit: router + context, voice, design
@@ -158,6 +158,7 @@ The Google Ads connector reference (`google-ads-tool-map`) is a shared reference
 |---|---|
 | `frontend-design` | Builds, redesigns or reviews front-end UI in a brand's visual identity: design read and settings, anti-generic rules, redesign protocol, interface checklist |
 | `astro-site` | Astro sites: structure, content collections, islands, images, i18n, SEO and schema, build checks |
+| `delta-mcp` | Delta WordPress sites through their MCP: ability names, patch-first calls, one-pass verification, the traps found on a real build, and the gate. Fires on WordPress and web build work, a Delta connector, or Delta being named |
 
 WordPress page building and plugin work come from the separate `wordpress-development` plugin (`wordpress-page-build`, `wordpress-plugin-development`), which the director and the `web-developer` profile call with the plugin prefix.
 
