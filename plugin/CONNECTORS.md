@@ -30,6 +30,7 @@ The plugin declares no MCP servers of its own (the old `.mcp.json` was removed i
 | Social scheduling | Typefully | `social-content-writer` | Hand back finished copy only |
 | YouTube, Instagram and TikTok research | vidIQ | Personal channel work (personal-content plugin), `social-content-writer` | Use web research |
 | Forms | Tally.so | `lead-magnets`, `free-tool-strategy` | Specify the form for manual build |
+| Delta WordPress sites (pages, components, site CSS and JS) | The Delta theme's own MCP (`delta_execute_ability`); may be proxied from the desktop app | `delta-mcp`, `frontend-design`, `web-developer` | Hand back copy and markup for manual entry |
 | WordPress pages, templates and site parts | The site's own MCP: the page builder's server (for example Elementor or Breakdance), NovaMira, or a managed host's; some run locally through the desktop app | `wordpress-development:wordpress-page-build`, `web-developer` | Hand back copy and markup for manual entry |
 | WordPress SEO settings | The site's Rank Math MCP, where one is set up | `seo-audit`, `web-developer` | Ask for the settings or an export |
 | Sitemaps and wireframes | Relume | `web-developer`, `frontend-design` | Plan the sitemap by hand |
@@ -50,7 +51,7 @@ Every OpenSEO tool takes a `projectId`, but only the first-party tools (Search C
 
 ## Write actions
 
-Every connector that can publish, send, spend or change an account (Brevo, HubSpot, Typefully, WordPress and page-builder MCPs, WP Umbrella, Tally.so, Make, Zapier, Adobe sharing and Stock licensing, Canva exports, page merges and video generation, Figma Weave runs, Affinity scripts that change or export a document, Google Ads changes, OpenSEO scheduled trackers) is gated by `security-policy`: Claude drafts, then asks before anything goes live. The publish gate hook (`hooks/publish-tools.txt`) also asks for confirmation before each such call, whatever the permission mode; add a connector's write tools there when you connect it. Credit, billing and identity rules per connector are in `mcp-efficiency`.
+Every connector that can publish, send, spend or change an account (Brevo, HubSpot, Typefully, WordPress, Delta and page-builder MCPs, WP Umbrella, Tally.so, Make, Zapier, Adobe sharing and Stock licensing, Canva exports, page merges and video generation, Figma Weave runs, Affinity scripts that change or export a document, Google Ads changes, OpenSEO scheduled trackers) is gated by `security-policy`: Claude drafts, then asks before anything goes live. The publish gate hook (`hooks/publish-tools.txt`) also asks for confirmation before each such call, whatever the permission mode; add a connector's write tools there when you connect it. Credit, billing and identity rules per connector are in `mcp-efficiency`.
 
 ## Connection status to check
 

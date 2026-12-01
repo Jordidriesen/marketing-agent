@@ -4,6 +4,15 @@ All notable changes to this skill library are documented here. Individual skills
 
 ## [Unreleased]
 
+## [5.6.1] (01/12/2026)
+
+A Delta skill, so Delta sites are built with fewer, smaller calls.
+
+- **`delta-mcp` 1.0.0 (new, 53 skills):** how to work on a Delta WordPress site through its MCP: the ability names and what each costs, patching with a known string or a search instead of reading whole pages (`get-component` returns the same content several times), one call per target, one scripted verification pass per page, and the traps found on a real build (selectors that do not depend on a component marker, specificity against site.css, scripts that run before GSAP loads, stale ScrollTrigger positions, buttons whose text node must not be overwritten). It states no design value and holds no site notes: page IDs and protected pages belong to the project. Its description fires on WordPress and web build work, on a Delta connector being present, and on Delta, its abilities or its CSS files being named.
+- **Wired in:** `web-developer` loads it before the first Delta call, `director-playbook` 3.6.1 names it on the web build route, `frontend-design` 2.6.1 points to it in the stack step, `mcp-efficiency` 1.1.0 has a Delta row, and `CONNECTORS.md` lists the connector.
+- **Publish gate:** Delta abilities that publish, delete or trash ask first, whatever the permission mode. Page and component patches on staging stay ungated so building is not interrupted. One new hook test.
+- **Evals:** `route-delta-mcp` (director route, no invented page IDs, patch-first and one-pass verification) and `delta-trigger` (plain WordPress and Delta request fires the skill). Not run yet.
+
 ## [5.6.0] (27/11/2026)
 
 Measured web checks and a component method, with design values kept out of the skill.

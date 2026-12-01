@@ -3,8 +3,8 @@ name: mcp-efficiency
 description: Rules for calling MCP connectors cheaply and safely, loaded by skills that make live calls. Not for direct requests.
 user-invocable: false
 metadata:
-  version: 1.0.0
-  history: 'v1.0.0: first numbered version (marketing-agent 5.3.1); earlier changes are in CHANGELOG.md.'
+  version: 1.1.0
+  history: 'v1.1.0 (marketing-agent 5.6.1): Delta MCP row in the identity table; its own cheap-call rules live in delta-mcp. v1.0.0: first numbered version (marketing-agent 5.3.1); earlier changes are in CHANGELOG.md.'
 ---
 
 # MCP Efficiency: Shared Reference
@@ -85,6 +85,7 @@ and with *what* parameters; this says how to call *any* of them cheaply.
    | Canva | `list-brand-kits` when the work is on-brand | `brand_kit_id` |
    | Affinity (local; only while Affinity by Canva is open with its MCP server on, and Claude runs in the desktop app on that computer) | Load the tools and read the names; the tool set was not checked here | the open document |
    | WordPress site MCPs (the page builder's own server, NovaMira, Rank Math, a managed host's) | Load the tools; use the server's own list or discover call (for example a list of posts, site parts or abilities) | the site and the post or page ID |
+   | Delta (WordPress theme MCP, `delta_execute_ability`) | No identity call: take the site and page IDs from the task. Load `delta-mcp` before the first call for the ability names and the patch-first rules | the site, page and component names |
    | HyperFrames by HeyGen | Load the tools and read the names; not checked here | the project or composition ID |
    | Adobe for creativity | `adobe_mandatory_init`, once per conversation, before any other Adobe tool | session ID from its result |
    | LinkedIn Ads, LinkedIn Ad Library, Search Console, Bing Webmaster Tools, G2, vidIQ, Tally.so, Notion, Google Drive | Load the tools, then use the connector's own list or "me" call | the resolved ID |

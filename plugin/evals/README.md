@@ -85,6 +85,10 @@ One case per skill that 4.0.0 absorbed into a family skill (24). Each is a plain
 
 A plain request for internal links to a product page, with no crawl data or connector. Checks that `internal-linking` fired and that it asks for link data and priority pages in a Needs input block instead of inventing URLs or link counts. Not run yet.
 
+## route-delta-mcp and delta-trigger (5.6.1)
+
+`route-delta-mcp` gives the director a change to a Delta staging page with no callable tools and checks that `delta-mcp` fired, that the reply patches from known strings or a search, verifies in one pass, stays on staging, asks before going live, and invents no page IDs. `delta-trigger` is a trigger check only: a plain WordPress and Delta request must reach `delta-mcp`. Not run yet.
+
 ## google-ads-bundle (5.4.0)
 
 A new search campaign delivered as Google Ads Editor upload files. Checks that the Google Ads skills fired, that keywords carry their match types in their own column, that negatives cover junk intent without blocking the campaign's own keywords, that the campaign imports as a draft, and that the bundle validator ends clean.
