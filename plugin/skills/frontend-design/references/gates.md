@@ -48,6 +48,7 @@ move it into that client's brand kit `design.md`.
   (`taste.md` section 3).
 - On new builds, no colour or `font-family` literal outside the token block.
 - A dropdown, tooltip or popover clipped by its container's `overflow`.
+- A guessed or hotlinked image URL, or an image path nobody checked (`taste.md` section 6).
 
 ## Reflex
 
@@ -77,6 +78,8 @@ move it into that client's brand kit `design.md`.
 - The icon tile above every feature heading; the hero metric opening (`taste.md` section 8).
 - A pulsing status dot or a blinking cursor on static text (`taste.md` section 8, `motion.md`).
 - Cards touching the ends of a horizontal scroller with no inset.
+- A marketing hero on a content-first page (post, docs, dashboard, tool) (`taste.md` section 5).
+- A row of buttons used to pick one of a few options (`taste.md` section 5).
 
 ## Finish
 

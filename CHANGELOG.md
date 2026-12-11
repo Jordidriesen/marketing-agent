@@ -4,6 +4,10 @@ All notable changes to this skill library are documented here. Individual skills
 
 ## [Unreleased]
 
+## [5.6.2] (11/12/2026)
+
+- **`frontend-design` 2.6.2:** three rules adapted in outline from `google-gemini/demolab`'s `gemini-frontend-design` (Apache-2.0): content-first pages (posts, docs, dashboards, tools) open into their content with no marketing hero; picking one of a few options uses a segmented control, tabs, radios or a select, not a row of buttons; and no guessed, hotlinked or unchecked image URL. The image rule is a Floor gate, the other two are Reflex. Not imported: its fixed sizes, durations and viewports, its image tool and its stack assumptions.
+
 ## [5.6.1] (01/12/2026)
 
 A Delta skill, so Delta sites are built with fewer, smaller calls.
