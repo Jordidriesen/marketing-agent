@@ -4,6 +4,14 @@ All notable changes to this skill library are documented here. Individual skills
 
 ## [Unreleased]
 
+## [5.8.0] (11/12/2026)
+
+Safety boundaries that were only written down are now enforced. 5.7.0 is the GSAP branch, not yet merged.
+
+- **Publish gate:** LinkedIn Ads create, update and upload calls ask first (before, only delete did). Delta restores, sitewide asset or script writes and any `status: publish` input ask too.
+- **Read-only threads (new hook):** `data-puller`, `researcher` and `drafter` are denied any connector call that is not recognisably a read.
+- **Docs:** the save check does look at shell writes; `non-negotiables` and `director-playbook` now say how.
+
 ## [5.6.2] (11/12/2026)
 
 - **`frontend-design` 2.6.2:** three rules adapted in outline from `google-gemini/demolab`'s `gemini-frontend-design` (Apache-2.0): content-first pages (posts, docs, dashboards, tools) open into their content with no marketing hero; picking one of a few options uses a segmented control, tabs, radios or a select, not a row of buttons; and no guessed, hotlinked or unchecked image URL. The image rule is a Floor gate, the other two are Reflex. Not imported: its fixed sizes, durations and viewports, its image tool and its stack assumptions.

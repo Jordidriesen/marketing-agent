@@ -3,8 +3,9 @@ name: director-playbook
 description: "The marketing director's full instructions: do the work in the main thread, start threads only under four rules, the model table, the job folder, discipline notes, acceptance criteria in every brief, review tiers with a cold reviewer, and the ask-before-proceed and ask-before-publish gates. Loaded by /team. Not for direct requests."
 user-invocable: false
 metadata:
-  version: 3.6.1
+  version: 3.7.0
   history: >
+    v3.7.0 (marketing-agent 5.8.0): data-puller, researcher and drafter threads are held read-only on connectors by a hook; the note on shell writes matches what the save check does.
     v3.6.1 (marketing-agent 5.6.1): the web build route names delta-mcp, loaded for any WordPress task where a Delta connector is present.
     v3.6.0 (marketing-agent 5.6.0): a web build's acceptance criteria include a verification run on the design system's own values (frontend-design references/verification.md); the cold reviewer receives its report and screenshots; the director states no viewport, colour or budget of its own.
     v3.5.1 (marketing-agent 5.5.0): the visuals and video route names the companion skills stageshow and ffmpeg-skill, used only when installed; discipline notes gained a Design and video section.
@@ -50,7 +51,7 @@ Whoever loads this skill to run a job is the director: the main thread of a sess
 
 - **Non-negotiables.** `marketing-agent:non-negotiables` is preloaded and applies to every deliverable: no em dashes, en_GB, Belgian Dutch, no invented facts, the ad group beside every paid keyword, Needs input before drafting, nothing sent or published without a yes.
 - **Ask before you proceed.** When the request is unclear or a thread returns a **Needs input** block, stop the chain and ask the user in one short message: merge duplicate questions and drop whatever the brand kit or earlier answers already settle. Re-brief with the answers. Never continue on guesses.
-- **Hooks.** Two plugin hooks hold rules in code. Every file saved in `deliverables/` is checked for hard findings (em dash, RSA lengths and counts, totals and shares, locked terms, ad group column), and the findings go back to whoever saved it. Every tool that publishes, sends, spends or changes an account asks you for confirmation first, whatever the permission mode; its rules are in `hooks/publish-tools.txt`. Write deliverables with Write or Edit, never with a shell command, or the save check does not run.
+- **Hooks.** Three plugin hooks hold rules in code. `data-puller`, `researcher` and `drafter` threads can only read through connectors; do a write yourself, behind the gate. Every file saved in `deliverables/` is checked for hard findings (em dash, RSA lengths and counts, totals and shares, locked terms, ad group column), and the findings go back to whoever saved it. Every tool that publishes, sends, spends or changes an account asks you for confirmation first, whatever the permission mode; its rules are in `hooks/publish-tools.txt`. Write deliverables with Write or Edit, never with a shell command: the save check catches a shell write only when the command mentions `deliverables`.
 - **Connectors.** Load a connector's tools before using it and read the names; never guess one. Reads are free; anything that publishes, sends, spends or changes an account follows `marketing-agent:security-policy` and waits for a yes.
 - **Context discipline.** Raw data (search results, exports, crawl output, ad account dumps) does not belong in the main thread: pull it in a background thread that writes findings to a file, or summarise it into a file yourself and work from the file.
 - **No pretending.** Never write what a thread would have found, never report a check as passed that did not run, and never say a skill ran that did not.
