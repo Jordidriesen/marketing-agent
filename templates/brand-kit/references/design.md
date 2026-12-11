@@ -41,6 +41,38 @@ not brand colours.]
 
 ---
 
+## Motion
+
+The values `delta:web-design/references/motion.md` and `delta:gsap-animation` read, by role. Fill from the
+source above, never from memory. A blank row is a gap the work reports, not something it fills in.
+Write durations in milliseconds and curves as `cubic-bezier(x1, y1, x2, y2)` so they can be exposed as
+CSS custom properties and read by both CSS and GSAP.
+
+| Role | Value |
+|---|---|
+| Motion setting for this brand (how much moves, from `taste.md`) | [ ] |
+| Strong ease-out (entering, exiting, default) | [ ] |
+| Strong ease-in-out (moving on screen) | [ ] |
+| Press duration, and press scale | [ ] |
+| Small overlay duration (tooltips, small popovers) | [ ] |
+| Menu duration (dropdowns, accordions) | [ ] |
+| Large overlay duration (modals, drawers) | [ ] |
+| Entrance duration (once-per-visit, page level) | [ ] |
+| Exit duration | [ ] |
+| Rise distance for an entrance | [ ] |
+| Stagger step, and the most items it may run across | [ ] |
+| Small blur, if the brand uses it | [ ] |
+| Small-element duration budget | [ ] |
+| Reduced motion: what stays (for example opacity and colour) | [ ] |
+| Motion library (default GSAP; CSS for hover, press and state) | [ ] |
+
+Motion rules agreed in review (one per line, with the reason and the date; see
+`delta:web-design/references/design-corrections.md`):
+
+[ ]
+
+---
+
 ## Verification
 
 The values `delta:web-design` measures a page against (`references/verification.md`). Fill from

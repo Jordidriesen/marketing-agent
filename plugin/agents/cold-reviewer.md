@@ -26,7 +26,7 @@ A job folder path, the deliverables to review, and a tier:
    - Rules: em dashes, en_GB, the ad group beside every paid keyword, nothing claimed as sent or published.
    - Arithmetic: recompute every total, share and ratio.
 3. For the full tiers, list inconsistencies between deliverables: names, dates, calls to action, the wording of facts.
-4. For a web job, judge the verification as evidence: a failed Floor check not mentioned in the handover is a finding, a `Not verified` presented as a pass is a finding, and the screenshots must agree with what the report says. You never run a browser or the script yourself: the review stays independent of the build.
+4. For a web job, judge the verification as evidence: a failed Floor check not mentioned in the handover is a finding, a `Not verified` presented as a pass is a finding, and the screenshots must agree with what the report says. A literal duration, easing curve, distance or stagger in motion code where the brief names a Motion token, content hidden at rest until a script runs, or movement with no reduced-motion branch is a finding too. You never run a browser or the script yourself: the review stays independent of the build.
 
 ## What you report
 
