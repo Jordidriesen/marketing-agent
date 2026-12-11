@@ -12,6 +12,10 @@ Safety boundaries that were only written down are now enforced. 5.7.0 is the GSA
 - **Read-only threads (new hook):** `data-puller`, `researcher` and `drafter` are denied any connector call that is not recognisably a read.
 - **Docs:** the save check does look at shell writes; `non-negotiables` and `director-playbook` now say how.
 
+## [5.6.2] (11/12/2026)
+
+- **`frontend-design` 2.6.2:** three rules adapted in outline from `google-gemini/demolab`'s `gemini-frontend-design` (Apache-2.0): content-first pages (posts, docs, dashboards, tools) open into their content with no marketing hero; picking one of a few options uses a segmented control, tabs, radios or a select, not a row of buttons; and no guessed, hotlinked or unchecked image URL. The image rule is a Floor gate, the other two are Reflex. Not imported: its fixed sizes, durations and viewports, its image tool and its stack assumptions.
+
 ## [5.6.1] (01/12/2026)
 
 A Delta skill, so Delta sites are built with fewer, smaller calls.

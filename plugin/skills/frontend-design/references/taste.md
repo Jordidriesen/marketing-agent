@@ -154,6 +154,10 @@ Unless the brief or the brand asks for them:
   cells with real visual variation.
 - **Long lists:** more than five items get a better component (grouped columns, cards, tabs,
   horizontal scroll) instead of a long list with a rule under every row.
+- **Content first:** posts, docs, dashboards and tools open straight into their content, with no
+  marketing hero.
+- **Choices are controls:** picking one of a few options uses a segmented control, tabs, radios or a
+  select, not a row of buttons.
 - **Content density:** short headline, one short paragraph, one visual or one CTA per section
   by default. Testimonials at most three lines, attributed with name and role.
 - Use `min-height: 100dvh` rather than `100vh` for full-height sections.
@@ -181,6 +185,7 @@ Unless the brief or the brand asks for them:
   competitor's product, never invented customers or figures. When the stageshow skill is
   installed, build it with stageshow (see `SKILL.md`, Companion skills); otherwise follow
   `layout-and-accessibility.md`, Dashboards, product previews and charts.
+- No guessed or hotlinked image URLs, and no path to a local file that has not been checked.
 - Logo walls: real logos only, with permission to show them, nothing printed underneath.
 
 ---
