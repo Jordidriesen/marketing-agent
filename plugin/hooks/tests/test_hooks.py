@@ -160,6 +160,26 @@ class PublishGate(unittest.TestCase):
         self.assertFalse(self.asks(tool, {"ability": "delta/search-content", "input": {}}))
         self.assertFalse(self.asks("mcp__Delta__delta_get_ability_info", {"ability": "delta/get-page"}))
 
+    def test_linkedin_ads_writes_ask(self):
+        base = "mcp__remote-devices__linkedin-ads__"
+        for name in ("create_campaign", "create_campaign_group", "create_creative", "create_inline_ad",
+                     "update_campaign", "update_campaign_group", "update_creative_status", "upload_image",
+                     "delete_campaign", "delete_campaign_group"):
+            self.assertTrue(self.asks(base + name), name)
+        for name in ("list_campaigns", "list_saved_audiences", "get_campaign_performance",
+                     "compare_performance", "get_account_details"):
+            self.assertFalse(self.asks(base + name), name)
+
+    def test_delta_sitewide_and_publish_status_ask(self):
+        tool = "mcp__Delta__delta_execute_ability"
+        for ability in ("delta/restore-snapshot", "delta/set-site-scripts", "delta/patch-site-scripts",
+                        "delta/set-site-assets"):
+            self.assertTrue(self.asks(tool, {"ability": ability, "input": {}}), ability)
+        self.assertTrue(self.asks(tool, {"ability": "delta/update-page", "input": {"status": "publish"}}))
+        self.assertTrue(self.asks(tool, {"ability": "delta/update-page", "input": '{"status": "publish"}'}))
+        self.assertFalse(self.asks(tool, {"ability": "delta/update-page", "input": {"status": "draft"}}))
+        self.assertFalse(self.asks(tool, {"ability": "delta/search-site-assets", "input": {}}))
+
     def test_playwright_write_capable_calls_ask(self):
         for name in ("mcp__playwright__browser_run_code_unsafe", "mcp__plugin_playwright_playwright__browser_fill_form",
                      "mcp__remote-devices__plugin_22bf_playwright__browser_type",
@@ -204,6 +224,45 @@ class PublishGate(unittest.TestCase):
     def test_reads_pass(self):
         self.assertFalse(self.asks("mcp__github__get_file_contents"))
         self.assertFalse(self.asks("Write"))
+
+
+class ReadOnlyThreads(unittest.TestCase):
+    def denied(self, tool: str, agent: str | None = "marketing-agent:data-puller",
+               tool_input: dict | None = None) -> bool:
+        event = tool_event(tool, tool_input)
+        if agent:
+            event["agent_type"] = agent
+        code, out, err = run("read_only_threads.py", event)
+        self.assertEqual(code, 0, err)
+        return bool(out.strip()) and json.loads(out)["hookSpecificOutput"]["permissionDecision"] == "deny"
+
+    def test_writes_denied_for_all_three(self):
+        for agent in ("data-puller", "researcher", "drafter"):
+            self.assertTrue(self.denied("mcp__x__linkedin-ads__update_campaign", "marketing-agent:" + agent))
+
+    def test_writes_and_unknown_tools_denied(self):
+        for name in ("mcp__linkedin-ads__create_creative", "mcp__linkedin-ads__upload_image",
+                     "mcp__OpenSEO__run_site_audit", "mcp__Typefully__typefully_create_draft",
+                     "mcp__Brevo__email_campaign_management_send_email_campaign_now",
+                     "mcp__HubSpot__manage_crm_objects", "mcp__x__do_something"):
+            self.assertTrue(self.denied(name), name)
+
+    def test_reads_allowed(self):
+        for name in ("mcp__linkedin-ads__list_campaigns", "mcp__linkedin-ads__compare_performance",
+                     "mcp__linkedin-ads__list_saved_audiences", "mcp__OpenSEO__research_keywords",
+                     "mcp__Canva__list-brand-kits", "mcp__Brevo__accounts_get_account",
+                     "mcp__ga4__run_report", "mcp__firecrawl__firecrawl_scrape"):
+            self.assertFalse(self.denied(name), name)
+
+    def test_generic_ability_tools_judged_on_the_ability(self):
+        tool = "mcp__Delta__delta_execute_ability"
+        self.assertTrue(self.denied(tool, tool_input={"ability": "delta/patch-component"}))
+        self.assertTrue(self.denied(tool, tool_input={}))
+        self.assertFalse(self.denied(tool, tool_input={"ability": "delta/search-content"}))
+
+    def test_other_threads_and_main_thread_untouched(self):
+        for agent in (None, "marketing-agent:web-developer", "personal-content:drafter"):
+            self.assertFalse(self.denied("mcp__linkedin-ads__update_campaign", agent), agent)
 
 
 if __name__ == "__main__":

@@ -53,3 +53,12 @@ tool  ^mcp__.*chrome-devtools.*__(click|drag|fill|fill_form|handle_dialog|press_
 # Chrome DevTools MCP emulate: extra HTTP headers persist across navigations and can carry
 # credentials, so any non-empty value asks. Clearing them (empty string) does not.
 input  ^mcp__.*chrome-devtools.*__emulate$  extraHttpHeaders  .+
+
+# LinkedIn Ads MCP: creating, updating and uploading change the ad account and can start spend
+tool  ^mcp__.*linkedin-ads__(create|update|upload)_
+
+# Delta WordPress MCP: restores and sitewide asset or script writes
+input  __delta_execute_ability$  ability  (restore-|set-site-assets|set-site-scripts|patch-site-scripts)
+
+# Delta WordPress MCP: any ability whose input sets status to publish
+input  __delta_execute_ability$  input  status\W+publish

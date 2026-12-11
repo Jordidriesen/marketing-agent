@@ -4,6 +4,14 @@ All notable changes to this skill library are documented here. Individual skills
 
 ## [Unreleased]
 
+## [5.8.0] (11/12/2026)
+
+Safety boundaries that were only written down are now enforced. 5.7.0 is the GSAP branch, not yet merged.
+
+- **Publish gate:** LinkedIn Ads create, update and upload calls ask first (before, only delete did). Delta restores, sitewide asset or script writes and any `status: publish` input ask too.
+- **Read-only threads (new hook):** `data-puller`, `researcher` and `drafter` are denied any connector call that is not recognisably a read.
+- **Docs:** the save check does look at shell writes; `non-negotiables` and `director-playbook` now say how.
+
 ## [5.6.1] (01/12/2026)
 
 A Delta skill, so Delta sites are built with fewer, smaller calls.
