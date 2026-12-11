@@ -259,7 +259,7 @@ Checked against the live connector on 1 Oct 2026. Full parameters come from the 
 | Tool | What it does | Credits | Used by |
 |---|---|---|---|
 | `get_search_opportunities` | Search Console pages in positions 4 to 20 joined with GA4 outcomes, scored | None; needs SC and GA4 linked in the project | `seo-keyword-research`, `competitive-research` (its `content-gap-mapping` reference), the reporting step |
-| `inspect_urls` | Google's stored index status, canonical and crawl date for up to 10 URLs | None; needs SC linked | `seo-audit`, `competitive-research` (its `content-gap-mapping` reference), `frontend-design` redesigns |
+| `inspect_urls` | Google's stored index status, canonical and crawl date for up to 10 URLs | None; needs SC linked | `seo-audit`, `competitive-research` (its `content-gap-mapping` reference), `delta:web-design` redesigns |
 | `get_search_console_performance`, `get_google_analytics_*` | First-party search and analytics data | None; needs the links | Data-source rule in `CONNECTORS.md` |
 | `save_keywords`, `list_saved_keywords`, `remove_saved_keywords` | Persist a keyword set to the project, optionally tagged | None; ask before tagging | `seo-keyword-research`, `competitive-research` (its `content-gap-mapping` reference) |
 | `get_rank_tracker`, `create_rank_tracker`, `add_rank_tracking_keywords`, `estimate_rank_tracker_cost`, `run_rank_tracker` | Rank tracking | Creating an empty manual tracker is free; scheduled trackers and runs spend credits. Estimate first and ask | `seo-audit`, the reporting step |

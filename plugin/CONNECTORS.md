@@ -23,18 +23,18 @@ The plugin declares no MCP servers of its own (the old `.mcp.json` was removed i
 | Design (templates, bulk variants, email and social layouts) | Canva | `canva-workflow`, `email-design` | Hand back a manual build checklist |
 | Precise vector, print and layout work, batch edits | Affinity by Canva (local: only while Affinity is open with its MCP server on and Claude runs in the desktop app on that computer) | `affinity-workflow` | Hand back a manual build checklist |
 | Generated imagery and video | Figma (Weave tools) | `figma-weavy-workflow` | Hand back the graph spec |
-| Design to code, code to design | Figma (Dev Mode and file tools, with the Figma plugin's skills) | `frontend-design`, `web-developer` | Read the frame from screenshots |
-| Image edits, PDF work, fonts | Adobe for creativity (Express only when asked) | `graphic-designer`, `creative-brief`, `canva-workflow`, `frontend-design` | Hand back edit instructions |
+| Design to code, code to design | Figma (Dev Mode and file tools, with the Figma plugin's skills) | `delta:web-design`, `web-developer` | Read the frame from screenshots |
+| Image edits, PDF work, fonts | Adobe for creativity (Express only when asked) | `graphic-designer`, `creative-brief`, `canva-workflow`, `delta:web-design` | Hand back edit instructions |
 | Short product and logo videos | HyperFrames by HeyGen, or the Hyperframes CLI | `launch-video` | Deliver the plan, storyboard and composition source |
-| UI pattern research (optional) | Mobbin | `creative-brief`, `frontend-design` | Leave it out |
+| UI pattern research (optional) | Mobbin | `creative-brief`, `delta:web-design` | Leave it out |
 | Social scheduling | Typefully | `social-content-writer` | Hand back finished copy only |
 | YouTube, Instagram and TikTok research | vidIQ | Personal channel work (personal-content plugin), `social-content-writer` | Use web research |
 | Forms | Tally.so | `lead-magnets`, `free-tool-strategy` | Specify the form for manual build |
-| Delta WordPress sites (pages, components, site CSS and JS) | The Delta theme's own MCP (`delta_execute_ability`); may be proxied from the desktop app | `delta-mcp`, `frontend-design`, `web-developer` | Hand back copy and markup for manual entry |
-| WordPress pages, templates and site parts | The site's own MCP: the page builder's server (for example Elementor or Breakdance), NovaMira, or a managed host's; some run locally through the desktop app | `wordpress-development:wordpress-page-build`, `web-developer` | Hand back copy and markup for manual entry |
+| Delta WordPress sites (pages, components, site CSS and JS) | The Delta theme's own MCP (`delta_execute_ability`); may be proxied from the desktop app | `delta:delta-mcp`, `delta:web-design`, `web-developer` | Hand back copy and markup for manual entry |
+| WordPress pages, templates and site parts | The site's own MCP: the page builder's server (for example Elementor or Breakdance), NovaMira, or a managed host's; some run locally through the desktop app | `delta:wordpress-page-build`, `web-developer` | Hand back copy and markup for manual entry |
 | WordPress SEO settings | The site's Rank Math MCP, where one is set up | `seo-audit`, `web-developer` | Ask for the settings or an export |
-| Sitemaps and wireframes | Relume | `web-developer`, `frontend-design` | Plan the sitemap by hand |
-| WordPress maintenance and health | WP Umbrella (sites in its fleet only) | `seo-audit`, `frontend-design` redesigns, `web-developer`, the reporting step | Ask for the site's plugin list and speed test |
+| Sitemaps and wireframes | Relume | `web-developer`, `delta:web-design` | Plan the sitemap by hand |
+| WordPress maintenance and health | WP Umbrella (sites in its fleet only) | `seo-audit`, `delta:web-design` redesigns, `web-developer`, the reporting step | Ask for the site's plugin list and speed test |
 | Automation between apps | Make, Zapier (only when asked) | `lead-magnets`, `free-tool-strategy` | Describe the automation for manual set-up |
 | Knowledge base and source files | Notion, Google Drive | Briefs and reference material | Ask for the material |
 
@@ -60,4 +60,4 @@ Checked against the account's connector list on 5 Nov 2026:
 - **Not finished or needing a reconnect:** HubSpot (connection not finished; HubSpot steps fall back to copy plus a build checklist), WP Umbrella (needs a reconnect), HyperFrames by HeyGen and Breakdance (installed, connection not finished).
 - **LinkedIn Ads:** only the LinkedIn Ad Library connector is installed at account level. Campaign data for `linkedin-ads-manager` and `paid-ads-report-writer` comes from a locally configured LinkedIn Ads server, if there is one, or from Campaign Manager exports.
 - **Affinity:** a local connector, not in the account list. Install it from the connector directory and switch the MCP server on in Affinity's settings.
-- **Not used by this plugin:** dembrandt is referenced in `frontend-design` as a CLI (`npx dembrandt`); its MCP server is optional and not installed. Microsoft Ads and Meta connectors are planned, not yet added.
+- **Not used by this plugin:** dembrandt is referenced in `delta:web-design` as a CLI (`npx dembrandt`); its MCP server is optional and not installed. Microsoft Ads and Meta connectors are planned, not yet added.

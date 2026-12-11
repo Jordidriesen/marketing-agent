@@ -30,7 +30,7 @@ tool  ^mcp__OpenSEO__(run_site_audit|run_rank_tracker|create_rank_tracker|run_ai
 input  __mcp-adapter-execute-ability$  ability_name  (publish|delete|trash|import|/fix-|/set-|activate|replay|execute-php|write-file|edit-file|disable-file|enable-file|update-settings|update-page-settings|admin-access|enable-batch-finalization|manage-site-parts|manage-global|manage-classes|manage-default-styles|manage-experiments|manage-woocommerce|clear-cache)
 
 # Delta WordPress MCP: abilities that publish, delete or trash. Page and component patches on staging
-# stay ungated so building is not interrupted; the delta-mcp skill states the rest of the gate.
+# stay ungated so building is not interrupted; the delta:delta-mcp skill states the rest of the gate.
 input  __delta_execute_ability$  ability  (publish|delete|trash)
 
 # Playwright MCP (any install name): calls that change state on a page. Navigating, snapshots,

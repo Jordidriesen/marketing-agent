@@ -43,7 +43,7 @@ not brand colours.]
 
 ## Verification
 
-The values `frontend-design` measures a page against (`references/verification.md`). Fill from
+The values `delta:web-design` measures a page against (`references/verification.md`). Fill from
 the source above, never from memory. A blank row is reported as `Not verified`, not guessed.
 
 | Item | Value |

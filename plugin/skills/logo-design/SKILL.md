@@ -153,7 +153,7 @@ taste debates. End with the kit offer and wait:
    codes, approved backgrounds, misuse, rationale and test results. Run the final checklist in
    `references/process.md`, section 7. For bigger brands, extend into a system (`references/identity-system.md`).
 7. **Hand the result to the brand kit.** Offer to write the approved logo rules, colours and fonts into the
-   brand's `references/design.md` so `frontend-design`, `creative-brief` and `launch-video` pick them up. Do
+   brand's `references/design.md` so `delta:web-design`, `creative-brief` and `launch-video` pick them up. Do
    not edit the kit without the user's agreement.
 
 ## Principles
@@ -228,6 +228,6 @@ Keep it short: the image does the work. Do not attach variants, boards or icon s
 - `[brand]-brand-kit`: loaded first; receives the approved logo rules afterwards.
 - `creative-brief`: campaign art direction and asset specs that use the finished logo.
 - `canva-workflow`, `figma-weavy-workflow`: build assets with the logo once it exists.
-- `frontend-design`: brand-wide visual systems and web UI.
+- `delta:web-design`: brand-wide visual systems and web UI.
 - `launch-video`: a short animated video that opens or closes on the finished mark.
 - `brand-review`: check logo usage claims and rules before they go in guidelines.
