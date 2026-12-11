@@ -4,6 +4,14 @@ All notable changes to this skill library are documented here. Individual skills
 
 ## [Unreleased]
 
+## [6.1.0] (11/12/2026)
+
+Replaces the unmerged 5.7.0 branch. The GSAP skill and motion rules now live in `delta` 0.4.0.
+
+- `web-developer` and `director-playbook` 4.1.0 route JavaScript-driven motion to `delta:gsap-animation`.
+- `cold-reviewer` flags literal motion values, content hidden at rest and movement without a reduced-motion branch.
+- The brand kit template's `design.md` has a Motion section.
+
 ## [6.0.0] (11/12/2026)
 
 Web building moves to the `delta` plugin, so no web skill exists twice. Breaking: `frontend-design`, `astro-site` and `delta-mcp` are no longer in this plugin.

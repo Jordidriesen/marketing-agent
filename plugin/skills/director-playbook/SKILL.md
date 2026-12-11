@@ -3,8 +3,9 @@ name: director-playbook
 description: "The marketing director's full instructions: do the work in the main thread, start threads only under four rules, the model table, the job folder, discipline notes, acceptance criteria in every brief, review tiers with a cold reviewer, and the ask-before-proceed and ask-before-publish gates. Loaded by /team. Not for direct requests."
 user-invocable: false
 metadata:
-  version: 4.0.0
+  version: 4.1.0
   history: >
+    v4.1.0 (marketing-agent 6.1.0): the web route names delta:gsap-animation for JavaScript-driven motion.
     v4.0.0 (marketing-agent 6.0.0): web design, Astro, Delta and WordPress skills are called from the delta plugin.
     v3.7.0 (marketing-agent 5.8.0): data-puller, researcher and drafter threads are held read-only on connectors by a hook; the note on shell writes matches what the save check does.
     v3.6.1 (marketing-agent 5.6.1): the web build route names delta-mcp, loaded for any WordPress task where a Delta connector is present.
@@ -75,7 +76,7 @@ Run these yourself unless a spawn rule applies. All are `marketing-agent:` skill
 | Newsletter, email sequence | `newsletter-writer`, `email-sequence-hubspot-brevo`, `brand-review` | `drafter` (rule 1) when social runs too | Email |
 | Email template design | `email-design` | `graphic-designer` (rule 4) | Email |
 | Visuals, logos, video | `creative-brief`, then `canva-workflow`, `affinity-workflow`, `figma-weavy-workflow`, `logo-design`, `launch-video`; companion skills `stageshow` and `ffmpeg-skill` when installed (Design and video) | `graphic-designer` (rule 4) | In the `graphic-designer` profile |
-| Web page build or redesign | `delta:web-design`, `delta:delta-mcp` (a Delta site or connector), `delta:wordpress-page-build` or `delta:astro-site` | `web-developer` (rule 4) for a full build; a single section fix stays here | Web and long-form content |
+| Web page build or redesign | `delta:web-design`, `delta:delta-mcp` (a Delta site or connector), `delta:gsap-animation` (JavaScript-driven motion), `delta:wordpress-page-build` or `delta:astro-site` | `web-developer` (rule 4) for a full build; a single section fix stays here | Web and long-form content |
 | Google Ads setup and planning | `google-ads-build` (structure, keywords, bidding, budget) | None | Paid media |
 | Google Ads diagnosis | `google-ads-analyse` (account audit, search terms, Quality Score, PMax, geo, device, schedule, auction insights, tracking, disapprovals, ad-to-page match) | `data-puller` in the background (rule 2) for anything reading a full account | Paid media |
 | Google Ads ad copy | `google-ads-ads` (write RSAs, read asset performance) | None | Paid media |
