@@ -4,6 +4,13 @@ All notable changes to this skill library are documented here. Individual skills
 
 ## [Unreleased]
 
+## [6.0.0] (11/12/2026)
+
+Web building moves to the `delta` plugin, so no web skill exists twice. Breaking: `frontend-design`, `astro-site` and `delta-mcp` are no longer in this plugin.
+
+- Install `delta` 0.2.0 or later for web design, verification, Astro, Delta and WordPress work. `wordpress-development` is no longer called.
+- `web-developer`, `director-playbook` 4.0.0, `seo-audit`, `cro-auditor`, `measurement` and other skills point to the `delta:` names.
+
 ## [5.8.0] (11/12/2026)
 
 Safety boundaries that were only written down are now enforced. 5.7.0 is the GSAP branch, not yet merged.

@@ -45,7 +45,7 @@ Then check which live sources exist for this site before asking for exports: see
 Many CMS plugins (AIOSEO, Yoast, RankMath) inject JSON-LD via client-side JavaScript: it won't appear in static HTML or `web_fetch` output (which strips `<script>` tags during conversion).
 
 **To accurately check for schema markup, use one of these methods:**
-1. **Rendered check**: `frontend-design`'s `scripts/verify.mjs --inventory-only <url>` renders the page and lists every JSON-LD block with its types and any that fail to parse, plus headings, links, form fields, missing `alt` text, broken images, console and request errors. It needs no design values (`frontend-design`, `references/verification.md`). Without a shell, use a browser tool and run `document.querySelectorAll('script[type="application/ld+json"]')`
+1. **Rendered check**: `delta:web-design`'s `scripts/verify.mjs --inventory-only <url>` renders the page and lists every JSON-LD block with its types and any that fail to parse, plus headings, links, form fields, missing `alt` text, broken images, console and request errors. It needs no design values (`delta:web-design`, `references/verification.md`). Without a shell, use a browser tool and run `document.querySelectorAll('script[type="application/ld+json"]')`
 2. **Google Rich Results Test**: https://search.google.com/test/rich-results
 3. **Screaming Frog export**: if the client provides one, use it (SF renders JavaScript)
 

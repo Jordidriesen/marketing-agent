@@ -77,7 +77,7 @@ month that is about 18 weeks. Never present a duration without its inputs next t
 ## Step 4: Variant design
 
 Describe the control and each variant, with the one element isolated and everything else identical.
-Copy variants go to `web-content-pipeline`, layout and visual variants to `frontend-design`. Annotate
+Copy variants go to `web-content-pipeline`, layout and visual variants to `delta:web-design`. Annotate
 each variant with the part of the hypothesis it isolates. Check message match so a variant does not
 break the promise of the traffic source.
 
@@ -117,7 +117,7 @@ and control run on the same dates.
 
 - `cro-auditor`: finds the problems that become hypotheses.
 - `web-content-pipeline`: writes copy variants.
-- `frontend-design`: builds layout variants.
+- `delta:web-design`: builds layout variants.
 - `measurement` (its `ga4-audit` reference): checks the measurement before a test relies on it.
 - `measurement` (its `attribution-readout` reference): for questions about channels, where an incrementality test is the answer.
 

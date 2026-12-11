@@ -122,7 +122,7 @@ Every count comes from the link data and says which source it came from.
 ## Rules
 
 - **Never edits the site.** On WordPress, the link changes go through
-  `wordpress-development:wordpress-page-build`, on staging or as a draft, after
+  `delta:wordpress-page-build`, on staging or as a draft, after
   a yes. Elsewhere the link table is the deliverable.
 - **No invented data.** No estimated link counts, rankings or traffic. A page
   the data does not cover is listed as not covered.

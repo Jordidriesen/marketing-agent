@@ -1,6 +1,6 @@
 # Marketing Agent: a Claude marketing team
 
-A marketing team for Claude in one install: the `team` command, which turns the main thread into a director, six thread profiles it can start, and the 53 skills they run on. Built for agency-style work across Google Ads, paid social, SEO and GEO research, content, email, outbound and sales, graphic design, web development and localisation, on a budget-conscious stack (OpenSEO instead of Ahrefs or Semrush, the ad platforms' own connectors instead of a paid data aggregator).
+A marketing team for Claude in one install: the `team` command, which turns the main thread into a director, six thread profiles it can start, and the 50 skills they run on. Built for agency-style work across Google Ads, paid social, SEO and GEO research, content, email, outbound and sales, graphic design, web development and localisation, on a budget-conscious stack (OpenSEO instead of Ahrefs or Semrush, the ad platforms' own connectors instead of a paid data aggregator).
 
 Run `/marketing-agent:team` for jobs with several steps or deliverables, anything going live or to a client, or heavy data work: the main thread becomes the director, does the work with the skills, starts threads only where they pay off, reviews and asks before publishing. For a single task, just ask: the right skill triggers on its own.
 
@@ -10,7 +10,7 @@ Run `/marketing-agent:team` for jobs with several steps or deliverables, anythin
 plugin/                    the installable plugin
   .claude-plugin/          plugin manifest
   agents/                  six thread profiles: data-puller, researcher, drafter, graphic-designer, web-developer, cold-reviewer
-  skills/                  the 53 skills, plus the `team` command
+  skills/                  the 50 skills, plus the `team` command
   hooks/                   save check on deliverables and the publish gate
   CONNECTORS.md            which connector each discipline uses, and the data-source rule
 templates/brand-kit/       blank modular brand kit: router + context, voice, design
@@ -44,10 +44,10 @@ Three outside skills that the design, web and video work uses when they are inst
 | Skill | Used by | What it adds | Install |
 |---|---|---|---|
 | [`ffmpeg-skill`](https://github.com/kajisho5/ffmpeg-skill) (MIT) | `launch-video`, `graphic-designer` | Editing footage you already have: cut-downs, captions, reframing to 9:16, loudness, exports per platform. Local, no API keys; needs FFmpeg, Node 16+ and Python 3.10+, and downloads a Whisper model the first time it transcribes | `claude plugin marketplace add kajisho5/ffmpeg-skill`, then `/plugin install ffmpeg-skill@ffmpeg-skill` |
-| [`modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) (Apache-2.0) | `frontend-design`, `astro-site`, `web-developer` | Current web platform guidance from the Chrome, Edge, Firefox and MDN teams: native dialogs, popovers, anchoring, view transitions, container queries, INP, and a scan for legacy patterns in a redesign. Needs Node 22 | `npx modern-web-guidance@latest install` |
-| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) (connector, runs in the desktop app's Chrome) | `frontend-design`, `seo-audit`, `web-developer` | Slow-page diagnosis from traces, matched styles for finding page-specific overrides, emulated states. Optional; its write-capable calls are gated and it is not available to unattended runs | Connector |
-| [Playwright](https://playwright.dev) (Apache-2.0, library and optional MCP) | `frontend-design`, `web-developer` | The browser behind `scripts/verify.mjs`: screenshots and measured checks at the design system's viewports. The MCP is optional, for one-off states, and its write-capable calls are gated | `npm install playwright @axe-core/playwright` |
-| [`stageshow`](https://benji.org/stageshow) (MIT) | `frontend-design`, `launch-video`, `web-developer` | Simplified product illustrations and cursor demos of the brand's own product, as React components. Needs Node; its bundled app icons are not covered by its licence and never ship | `npx skills add benjitaylor/skills --skill stageshow` |
+| [`modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) (Apache-2.0) | `delta:web-design`, `delta:astro-site`, `web-developer` | Current web platform guidance from the Chrome, Edge, Firefox and MDN teams: native dialogs, popovers, anchoring, view transitions, container queries, INP, and a scan for legacy patterns in a redesign. Needs Node 22 | `npx modern-web-guidance@latest install` |
+| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) (connector, runs in the desktop app's Chrome) | `delta:web-design`, `seo-audit`, `web-developer` | Slow-page diagnosis from traces, matched styles for finding page-specific overrides, emulated states. Optional; its write-capable calls are gated and it is not available to unattended runs | Connector |
+| [Playwright](https://playwright.dev) (Apache-2.0, library and optional MCP) | `delta:web-design`, `web-developer` | The browser behind `scripts/verify.mjs`: screenshots and measured checks at the design system's viewports. The MCP is optional, for one-off states, and its write-capable calls are gated | `npm install playwright @axe-core/playwright` |
+| [`stageshow`](https://benji.org/stageshow) (MIT) | `delta:web-design`, `launch-video`, `web-developer` | Simplified product illustrations and cursor demos of the brand's own product, as React components. Needs Node; its bundled app icons are not covered by its licence and never ship | `npx skills add benjitaylor/skills --skill stageshow` |
 
 ## Team and thread profiles
 
@@ -156,11 +156,8 @@ The Google Ads connector reference (`google-ads-tool-map`) is a shared reference
 
 | Skill | What it does |
 |---|---|
-| `frontend-design` | Builds, redesigns or reviews front-end UI in a brand's visual identity: design read and settings, anti-generic rules, redesign protocol, interface checklist |
-| `astro-site` | Astro sites: structure, content collections, islands, images, i18n, SEO and schema, build checks |
-| `delta-mcp` | Delta WordPress sites through their MCP: ability names, patch-first calls, one-pass verification, the traps found on a real build, and the gate. Fires on WordPress and web build work, a Delta connector, or Delta being named |
 
-WordPress page building and plugin work come from the separate `wordpress-development` plugin (`wordpress-page-build`, `wordpress-plugin-development`), which the director and the `web-developer` profile call with the plugin prefix.
+Web design, verification, Astro, Delta and WordPress work come from the separate, private `delta` plugin (`web-design`, `astro-site`, `delta-mcp`, `wordpress-page-build`, `wordpress-plugin-development`), which the director and the `web-developer` profile call with the `delta:` prefix. Without it, those steps are reported as not available.
 
 ### Shared infrastructure
 
@@ -172,7 +169,7 @@ WordPress page building and plugin work come from the separate `wordpress-develo
 
 ## Attribution
 
-`brand-review`, `content-creation`, `newsletter-writer`, `press-release-writer` and `social-content-writer` started from Anthropic's marketing plugin and were substantially reworked. `lead-magnets` is adapted from a generic lead-magnet skill (see its `metadata.history`). `european-market-intelligence` is a Europeanised merge of two ID8Labs skills. `content-translate` is adapted from a third-party translate module. `logo-design` is adapted from kaankiziltug's `logo-design-skill` (MIT; its trademarked reference logo library is not included). `launch-video` adapts parts of latent-spaces' `brag` (MIT) and is inspired by feitangyuan's `onetake`, which is not bundled because it is licensed PolyForm Noncommercial. `ad-creative-matrix` writes up the 50-5-3 ad method in its own words. `frontend-design` synthesises Anthropic's `frontend-design`, vercel-labs' `web-interface-guidelines` (MIT) and Leonxlnx's `taste-skill` and `redesign-skill` (MIT), with rules from jakubkrehel's skills (MIT) and parts of Damir Sokolovsky's `unslop` (CC BY 4.0, credited in its `LICENSE-unslop.txt`). See each skill's `metadata.history` where present.
+`brand-review`, `content-creation`, `newsletter-writer`, `press-release-writer` and `social-content-writer` started from Anthropic's marketing plugin and were substantially reworked. `lead-magnets` is adapted from a generic lead-magnet skill (see its `metadata.history`). `european-market-intelligence` is a Europeanised merge of two ID8Labs skills. `content-translate` is adapted from a third-party translate module. `logo-design` is adapted from kaankiziltug's `logo-design-skill` (MIT; its trademarked reference logo library is not included). `launch-video` adapts parts of latent-spaces' `brag` (MIT) and is inspired by feitangyuan's `onetake`, which is not bundled because it is licensed PolyForm Noncommercial. `ad-creative-matrix` writes up the 50-5-3 ad method in its own words. See each skill's `metadata.history` where present.
 
 ## Licence
 
